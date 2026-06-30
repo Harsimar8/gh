@@ -8,15 +8,13 @@ body {
 }
 
 :host {
-    display: flex;
-    flex-direction: column;
+    display: block;
+    width: 100%;
     height: 100vh;
 }
 
 .workspace {
-    flex: 1;
-
     display: flex;
-
-    overflow: hidden;
+    width: 100%;
+    height: calc(100vh - 90px);
 }

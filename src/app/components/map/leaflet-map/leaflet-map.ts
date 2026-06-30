@@ -5,6 +5,7 @@ import {
 } from '@angular/core';
 
 import * as L from 'leaflet';
+import { SelectionService } from '../../../services/selection.service';
 
 import { SimulationService } from '../../../services/simulation.service';
 import { EntityService } from '../../../services/entity.service';
@@ -45,9 +46,10 @@ export class LeafletMap implements AfterViewInit {
   });
 
   constructor(
-    public simulationService: SimulationService,
-    private entityService: EntityService
-  ) {
+  public simulationService: SimulationService,
+  private entityService: EntityService,
+  private selectionService: SelectionService
+) {
 
     effect(() => {
 
@@ -126,37 +128,65 @@ export class LeafletMap implements AfterViewInit {
 
   }
 
-  private placeAircraft(lat: number, lng: number): void {
+   private placeAircraft(lat: number, lng: number): void {
 
-    const aircraft = new Aircraft(
-      IdGenerator.generate('Aircraft'),
-      'Aircraft',
-      new Position(
-        lat,
-        lng,
-        10000
-      )
-    );
+  const template =
+    this.selectionService.selectedAircraftTemplate();
 
-    this.entityService.addEntity(aircraft);
-
+  if (!template) {
+    return;
   }
 
-  private placeRadar(lat: number, lng: number): void {
+  const aircraft = new Aircraft(
 
-    const radar = new Radar(
-      IdGenerator.generate('Radar'),
-      'Radar',
-      new Position(
-        lat,
-        lng,
-        0
-      )
-    );
+    IdGenerator.generate(template.name),
 
-    this.entityService.addEntity(radar);
+    template.name,
 
+    new Position(
+      lat,
+      lng,
+      template.altitude
+    ),
+
+    template.speed,
+
+    template.heading
+
+  );
+
+  this.entityService.addEntity(aircraft);
+
+}
+
+    private placeRadar(lat: number, lng: number): void {
+
+  const template =
+    this.selectionService.selectedRadarTemplate();
+
+  if (!template) {
+    return;
   }
+
+  const radar = new Radar(
+
+    IdGenerator.generate(template.name),
+
+    template.name,
+
+    new Position(
+      lat,
+      lng,
+      0
+    ),
+
+    template.range
+
+  );
+
+  this.entityService.addEntity(radar);
+
+}
 
   private redrawEntities(): void {
 
@@ -189,17 +219,25 @@ export class LeafletMap implements AfterViewInit {
 
     }
 
-    L.marker(
-      [
-        entity.position.latitude,
-        entity.position.longitude
-      ],
-      {
-        icon
-      }
-    )
-      .bindPopup(entity.name)
-      .addTo(this.markers);
+    const marker = L.marker(
+  [
+    entity.position.latitude,
+    entity.position.longitude
+  ],
+  {
+    icon
+  }
+);
+
+marker.bindPopup(entity.name);
+
+marker.on('click', () => {
+
+  this.selectionService.selectEntity(entity);
+
+});
+
+marker.addTo(this.markers);
 
     if (entity.type === EntityType.Radar) {
 

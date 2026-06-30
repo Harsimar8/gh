@@ -1,4 +1,51 @@
-<p>property-panel works!</p>
 <h2>Properties</h2>
 
+@if(selectionService.selectedEntity(); as entity){
+
+<p><b>Name</b></p>
+<p>{{entity.name}}</p>
+
+<p><b>ID</b></p>
+<p>{{entity.id}}</p>
+
+<p><b>Type</b></p>
+<p>{{entity.type}}</p>
+
+<p><b>Team</b></p>
+<p>{{entity.team}}</p>
+
+<p><b>Latitude</b></p>
+<p>{{entity.position.latitude}}</p>
+
+<p><b>Longitude</b></p>
+<p>{{entity.position.longitude}}</p>
+
+<p><b>Altitude</b></p>
+<p>{{entity.position.altitude}}</p>
+
+@if(entity.type==="Aircraft"){
+
+<p><b>Speed</b></p>
+<p>{{ $any(entity).speed }}</p>
+
+<p><b>Heading</b></p>
+<p>{{ $any(entity).heading }}</p>
+
+}
+
+@if(entity.type==="Radar"){
+
+<p><b>Range</b></p>
+<p>{{ $any(entity).range }}</p>
+
+}
+
+<button (click)="removeEntity()">Remove Entity</button>
+
+}
+
+@else{
+
 <p>No entity selected.</p>
+
+}

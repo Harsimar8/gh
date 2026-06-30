@@ -1,3 +1,117 @@
+@if (simulationService.currentTool() === EditorTool.Aircraft || simulationService.currentTool() === EditorTool.Radar) {
 <h2>Entities</h2>
 
-<p>No entities yet.</p>
+<h3>Aircraft</h3>
+
+@for (aircraft of templateService.aircraftTemplates(); track aircraft.id) {
+
+<div
+
+class="entity-item"
+
+[class.selected]="selectionService.selectedAircraftTemplate()?.id===aircraft.id"
+
+(mouseenter)="hoveredAircraft = aircraft"
+
+(mouseleave)="hoveredAircraft = null"
+
+(click)="selectAircraft(aircraft)">
+
+<img [src]="aircraft.icon" width="24">
+
+<span>{{ aircraft.name }}</span>
+
+@if (hoveredAircraft?.id===aircraft.id){
+
+<div class="preview">
+
+<b>{{ aircraft.name }}</b>
+
+<br>
+
+Speed :
+
+{{ aircraft.speed }} km/h
+
+<br>
+
+Altitude :
+
+{{ aircraft.altitude }} m
+
+<br>
+
+Heading :
+
+{{ aircraft.heading }}°
+
+<br>
+
+Team :
+
+{{ aircraft.team }}
+
+<br>
+
+{{ aircraft.description }}
+
+</div>
+
+}
+
+</div>
+
+}
+
+<hr>
+
+<h3>Radars</h3>
+
+@for (radar of templateService.radarTemplates(); track radar.id) {
+
+<div
+
+class="entity-item"
+
+[class.selected]="selectionService.selectedRadarTemplate()?.id===radar.id"
+
+(mouseenter)="hoveredRadar = radar"
+
+(mouseleave)="hoveredRadar = null"
+
+(click)="selectRadar(radar)">
+
+<img [src]="radar.icon" width="24">
+
+<span>{{ radar.name }}</span>
+
+@if (hoveredRadar?.id===radar.id){
+
+<div class="preview">
+
+<b>{{ radar.name }}</b>
+
+<br>
+
+Range :
+
+{{ radar.range }} m
+
+<br>
+
+Team :
+
+{{ radar.team }}
+
+<br>
+
+{{ radar.description }}
+
+</div>
+
+}
+
+</div>
+
+}
+}

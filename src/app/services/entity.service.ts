@@ -33,6 +33,10 @@ export class EntityService {
     this.entities.update(list => [...list, entity]);
   }
 
+  removeEntity(id: string) {
+    this.entities.update(list => list.filter(e => e.id !== id));
+  }
+
   getEntities() {
     return this.entities();
   }
